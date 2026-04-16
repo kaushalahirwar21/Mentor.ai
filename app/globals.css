@@ -1,0 +1,95 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: 228 32% 7%;
+  --foreground: 220 20% 96%;
+  --card: 228 27% 10%;
+  --card-foreground: 220 20% 96%;
+  --popover: 228 27% 10%;
+  --popover-foreground: 220 20% 96%;
+  --primary: 249 100% 75%;
+  --primary-foreground: 229 38% 7%;
+  --secondary: 224 22% 17%;
+  --secondary-foreground: 220 20% 96%;
+  --muted: 224 22% 17%;
+  --muted-foreground: 220 10% 70%;
+  --accent: 196 92% 56%;
+  --accent-foreground: 229 38% 7%;
+  --border: 228 20% 20%;
+  --input: 228 20% 20%;
+  --ring: 249 100% 75%;
+  --font-sans: "Manrope", "Segoe UI", sans-serif;
+}
+
+.light {
+  --background: 228 40% 98%;
+  --foreground: 228 32% 10%;
+  --card: 0 0% 100%;
+  --card-foreground: 228 32% 10%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 228 32% 10%;
+  --primary: 248 84% 64%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 225 30% 95%;
+  --secondary-foreground: 228 32% 10%;
+  --muted: 225 30% 95%;
+  --muted-foreground: 228 16% 40%;
+  --accent: 196 92% 44%;
+  --accent-foreground: 0 0% 100%;
+  --border: 225 26% 88%;
+  --input: 225 26% 88%;
+  --ring: 248 84% 64%;
+}
+
+* {
+  @apply border-border;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply min-h-screen bg-background text-foreground antialiased;
+  background-image:
+    radial-gradient(circle at top left, rgba(117, 84, 255, 0.16), transparent 28%),
+    radial-gradient(circle at top right, rgba(56, 189, 248, 0.13), transparent 20%),
+    linear-gradient(180deg, rgba(14, 18, 34, 0.96), rgba(9, 11, 21, 1));
+}
+
+.light body {
+  background-image:
+    radial-gradient(circle at top left, rgba(99, 102, 241, 0.12), transparent 30%),
+    radial-gradient(circle at top right, rgba(56, 189, 248, 0.1), transparent 24%),
+    linear-gradient(180deg, rgba(246, 248, 255, 0.98), rgba(236, 241, 255, 1));
+}
+
+a {
+  @apply transition-colors;
+}
+
+::selection {
+  background: rgba(129, 140, 248, 0.4);
+}
+
+.glass {
+  background: linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.03));
+  backdrop-filter: blur(18px);
+}
+
+.grid-overlay {
+  background-image:
+    linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+textarea {
+  field-sizing: content;
+}
