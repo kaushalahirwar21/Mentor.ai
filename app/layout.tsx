@@ -1,14 +1,8 @@
 import type { Metadata } from "next";
-import { Manrope } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/providers/theme-provider";
 import { defaultMetadata } from "@/lib/site";
 import { Toaster } from "@/components/ui/sonner";
-
-const manrope = Manrope({
-  variable: "--font-sans",
-  subsets: ["latin"],
-});
 
 export const metadata: Metadata = defaultMetadata;
 
@@ -19,7 +13,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className={manrope.variable}>
+      <body>
         <ThemeProvider>
           <div className="relative min-h-screen overflow-x-hidden">
             <div className="pointer-events-none absolute inset-0 bg-aurora opacity-90" />

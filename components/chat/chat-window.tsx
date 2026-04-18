@@ -58,7 +58,7 @@ export function ChatWindow() {
         {
           id: crypto.randomUUID(),
           role: "assistant",
-          content: result.content,
+          content: result.reply,
           createdAt: "now",
           language: result.analysis.language,
           tone: result.analysis.tone,

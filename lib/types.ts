@@ -1,4 +1,4 @@
-export type LanguageMode = "english" | "hinglish" | "mixed";
+export type LanguageMode = "english" | "hindi" | "hinglish" | "mixed";
 
 export type ToneStyle =
   | "warm_friend"

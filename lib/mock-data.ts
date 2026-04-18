@@ -41,34 +41,7 @@ export const demoConversations: ConversationSummary[] = [
   },
 ];
 
-export const demoMessages: ChatMessage[] = [
-  {
-    id: "msg-1",
-    role: "user",
-    content: "bro dimag kharab ho raha hai, interview ka naam sunte hi panic aa raha hai",
-    createdAt: "09:10",
-    language: "hinglish",
-    tone: "warm_friend",
-  },
-  {
-    id: "msg-2",
-    role: "assistant",
-    content:
-      "Sun, panic ka matlab weak hona nahi hota. Usually iska matlab hota hai dimaag interview ko threat treat kar raha hai. Abhi sabse pehle body ko signal de ki tu safe hai: 4 slow breaths le, phir ek page pe sirf yeh likh `kis cheez se sabse zyada darr lag raha hai?` Jab root fear clear hoga, tab hum uska practical response bana denge.",
-    createdAt: "09:10",
-    language: "hinglish",
-    tone: "big_brother",
-  },
-  {
-    id: "msg-3",
-    role: "assistant",
-    content:
-      "Practical next step: aaj raat full prep mat kar. Bas 20-minute mock intro + 5 likely questions. Outcome yeh hoga ki kal tumhara brain unfamiliarity se nahi, rehearsal se respond karega. Impulsive mistake yeh hogi ki tum last-minute doom scroll ya comparison start kar do.",
-    createdAt: "09:11",
-    language: "hinglish",
-    tone: "practical_coach",
-  },
-];
+export const demoMessages: ChatMessage[] = [];
 
 export const demoMemories: MemoryItem[] = [
   {

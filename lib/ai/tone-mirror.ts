@@ -11,18 +11,60 @@ export type ToneMirrorAnalysis = {
 };
 
 const hinglishSignals = [
+  "arey",
+  "arre",
+  "aur",
   "yaar",
   "bro",
   "bhai",
+  "bhia",
+  "bhiya",
+  "bhaiya",
   "dimag",
   "kya",
+  "kaisa",
+  "kaisi",
+  "kaise",
   "nahi",
   "hai",
+  "hain",
+  "hu",
+  "ho",
   "kar raha",
+  "kar rha",
   "scene",
   "acha",
+  "accha",
+  "achha",
   "samajh",
   "mujhe",
+];
+
+const hindiSignals = [
+  "main",
+  "mai",
+  "mein",
+  "mera",
+  "meri",
+  "mujhe",
+  "tum",
+  "aap",
+  "aur",
+  "kya",
+  "kaisa",
+  "kaisi",
+  "kaise",
+  "kyu",
+  "kyun",
+  "nahi",
+  "haan",
+  "theek",
+  "thik",
+  "accha",
+  "achha",
+  "bata",
+  "karna",
+  "chahiye",
 ];
 
 const intenseSignals = [
@@ -45,15 +87,26 @@ const practicalSignals = ["plan", "study", "career", "exam", "interview", "job",
 
 export function analyzeToneMirror(input: string): ToneMirrorAnalysis {
   const normalized = input.toLowerCase();
+  const hasDevanagari = /[\u0900-\u097f]/.test(input);
   const hinglishScore = hinglishSignals.filter((term) => normalized.includes(term)).length;
-  const englishScore = normalized.split(/\s+/).filter((word) => /^[a-z]+$/.test(word)).length;
+  const hindiScore = hindiSignals.filter((term) => normalized.includes(term)).length;
+  const words = normalized.match(/[a-z]+/g) ?? [];
+  const englishScore = words.filter((word) => /^[a-z]+$/.test(word)).length;
+  const romanHindiScore = hinglishScore + hindiScore;
   const intenseScore = intenseSignals.filter((term) => normalized.includes(term)).length;
   const playfulScore = playfulSignals.filter((term) => normalized.includes(term)).length;
   const reflectiveScore = reflectiveSignals.filter((term) => normalized.includes(term)).length;
   const practicalScore = practicalSignals.filter((term) => normalized.includes(term)).length;
 
-  const language: LanguageMode =
-    hinglishScore >= 2 ? "hinglish" : hinglishScore === 1 && englishScore > 3 ? "mixed" : "english";
+  const language: LanguageMode = hasDevanagari
+    ? englishScore > 2
+      ? "mixed"
+      : "hindi"
+    : romanHindiScore >= 2
+      ? "hinglish"
+      : romanHindiScore > 0 && englishScore > 3
+        ? "mixed"
+        : "english";
 
   const emotionalIntensity = Math.min(100, 30 + intenseScore * 18 + (normalized.includes("!") ? 8 : 0));
 

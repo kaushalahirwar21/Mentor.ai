@@ -24,7 +24,9 @@ export function ReplyAssistForm() {
         return;
       }
 
-      setResult(response.variants);
+      if (response.variants) {
+        setResult(response.variants);
+      }
     });
   }
 

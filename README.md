@@ -1,11 +1,11 @@
 # Mentor AI
 
-Mentor AI is a public-facing, emotion-aware chat companion built with Next.js. It is designed for fast, anonymous conversations in English or Hinglish, with optional local memory and tone-aware replies.
+Mentor AI is a public-facing, emotion-aware chat companion built with Next.js. It is designed for fast, anonymous conversations in English, Hindi, or Hinglish, with optional local memory and tone-aware replies.
 
 ## Features
 
 - Single-page chat experience with instant messaging
-- Tone Mirror engine for friend/mentor style and emotional intensity
+- Tone Mirror engine for language, friend/mentor style, and emotional intensity
 - Anonymous session continuity via browser storage
 - Optional device memory toggle and one-click clear memory
 - Dark mode by default, with light mode support
@@ -27,7 +27,6 @@ Mentor AI is a public-facing, emotion-aware chat companion built with Next.js. I
 - `lib/openai.ts` - OpenAI/OpenRouter client configuration
 - `lib/ai/chat.ts` - AI reply generation logic
 - `lib/ai/prompts.ts` - system prompt and message construction
-- `lib/ai/model-router.ts` - model selection logic
 - `components/home/instant-companion.tsx` - chat UI
 
 ## Local setup
@@ -48,8 +47,8 @@ copy .env.example .env.local
 
 ```env
 NEXT_PUBLIC_APP_URL=http://localhost:3000
-OPENAI_API_KEY=your_openrouter_api_key
-OPENAI_MODEL=gpt-4.1-mini
+OPENROUTER_API_KEY=your_openrouter_api_key
+OPENAI_MODEL=meta-llama/llama-3.3-70b-instruct:free
 NEXT_PUBLIC_ENABLE_DEVICE_MEMORY=true
 ```
 
@@ -67,8 +66,9 @@ http://localhost:3000
 
 ## Environment variables
 
-- `OPENAI_API_KEY` - API key for OpenRouter / OpenAI SDK
-- `OPENAI_MODEL` - model name, e.g. `gpt-4.1-mini` or another OpenRouter-compatible model
+- `OPENROUTER_API_KEY` - API key for OpenRouter
+- `OPENAI_API_KEY` - alias for OpenRouter API key if you prefer the older name
+- `OPENAI_MODEL` - OpenRouter model name, e.g. `meta-llama/llama-3.3-70b-instruct:free`
 - `NEXT_PUBLIC_APP_URL` - public app URL used for request headers
 - `NEXT_PUBLIC_ENABLE_DEVICE_MEMORY` - optional boolean to enable local memory
 
@@ -82,12 +82,24 @@ http://localhost:3000
 
 ## Deployment
 
-- This repo is Vercel-ready.
-- Add the same environment variables in Vercel as in `.env.local`.
-- Set the framework preset to Next.js if required.
+This repo is Vercel-ready.
+
+1. Push the repo to GitHub.
+2. Import the repo in Vercel.
+3. Set the framework preset to Next.js.
+4. Add these environment variables in Vercel:
+
+```env
+NEXT_PUBLIC_APP_URL=https://your-vercel-domain.vercel.app
+OPENROUTER_API_KEY=your_openrouter_api_key
+OPENAI_MODEL=meta-llama/llama-3.3-70b-instruct:free
+NEXT_PUBLIC_ENABLE_DEVICE_MEMORY=true
+```
+
+5. Deploy. After the first deploy, update `NEXT_PUBLIC_APP_URL` to the final production domain if you use a custom domain.
 
 ## Notes
 
 - The chat backend is implemented in `app/api/chat/route.ts`.
 - The OpenAI client uses OpenRouter via `https://openrouter.ai/api/v1`.
-- If chat responses are repeated or fallback responses appear, verify that `OPENAI_MODEL` and `OPENAI_API_KEY` are valid and that your OpenRouter account has credits.
+- If fallback responses appear, verify that `OPENAI_MODEL` and `OPENROUTER_API_KEY` are valid and that your OpenRouter account has credits.

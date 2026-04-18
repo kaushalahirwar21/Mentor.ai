@@ -41,14 +41,32 @@ type ChatResponse = {
   tone: "warm_friend" | "mentor" | "practical_coach" | "big_brother" | "reflective";
   fallbackUsed: boolean;
   analysis: {
-    language: "english" | "hinglish" | "mixed";
+    language: "english" | "hindi" | "hinglish" | "mixed";
     tone: "warm_friend" | "mentor" | "practical_coach" | "big_brother" | "reflective";
     emotionalIntensity: number;
   };
 };
 
+function createClientId(prefix: string) {
+  if (globalThis.crypto?.randomUUID) {
+    return `${prefix}-${globalThis.crypto.randomUUID()}`;
+  }
+
+  if (globalThis.crypto?.getRandomValues) {
+    const bytes = new Uint8Array(16);
+    globalThis.crypto.getRandomValues(bytes);
+    bytes[6] = (bytes[6] & 0x0f) | 0x40;
+    bytes[8] = (bytes[8] & 0x3f) | 0x80;
+
+    const hex = Array.from(bytes, (byte) => byte.toString(16).padStart(2, "0"));
+    return `${prefix}-${hex.slice(0, 4).join("")}-${hex.slice(4, 6).join("")}-${hex.slice(6, 8).join("")}-${hex.slice(8, 10).join("")}-${hex.slice(10).join("")}`;
+  }
+
+  return `${prefix}-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`;
+}
+
 function createSessionId() {
-  return `mentor-${crypto.randomUUID()}`;
+  return createClientId("mentor");
 }
 
 function normalizeToneChip(tone: ChatResponse["analysis"]["tone"]) {
@@ -125,6 +143,8 @@ export function InstantCompanion() {
     const chips = [
       latestAssistant.language === "hinglish"
         ? "Hinglish"
+        : latestAssistant.language === "hindi"
+          ? "Hindi"
         : latestAssistant.language === "mixed"
           ? "Mixed"
           : "English",
@@ -172,7 +192,7 @@ export function InstantCompanion() {
     if (!trimmed || !memory) return;
 
     const userMessage: ChatMessage = {
-      id: crypto.randomUUID(),
+      id: createClientId("message"),
       role: "user",
       content: trimmed,
       createdAt: "now",
@@ -217,7 +237,7 @@ export function InstantCompanion() {
         const result = (await response.json()) as ChatResponse;
         console.log("DEBUG: Frontend received result.reply:", result.reply ? result.reply.substring(0, 100) + "..." : "EMPTY");
         const assistantMessage: ChatMessage = {
-          id: crypto.randomUUID(),
+          id: createClientId("message"),
           role: "assistant",
           content: result.reply,
           createdAt: "now",
@@ -311,7 +331,7 @@ export function InstantCompanion() {
             <div>
               <p className="text-base font-semibold">Instant conversation</p>
               <p className="mt-1 text-sm text-muted-foreground">
-                Start with whatever feels easiest. You don't need the perfect words.
+                Start with whatever feels easiest. You don&apos;t need the perfect words.
               </p>
             </div>
             <div className="flex items-center gap-3 text-sm text-muted-foreground">
@@ -458,7 +478,7 @@ export function InstantCompanion() {
               aria-label="Optional name"
             />
             <p className="text-sm text-muted-foreground">
-              What's on your mind today?
+              What&apos;s on your mind today?
             </p>
           </div>
           <div className="rounded-[28px] border border-white/10 bg-white/5 p-3 shadow-soft">

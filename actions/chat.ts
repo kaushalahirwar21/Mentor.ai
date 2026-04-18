@@ -11,7 +11,7 @@ export async function sendChatMessageAction(formData: FormData) {
 
   if (!parsed.success) {
     return {
-      success: false,
+      success: false as const,
       error: "Please write a message before sending.",
     };
   }
@@ -21,7 +21,7 @@ export async function sendChatMessageAction(formData: FormData) {
   });
 
   return {
-    success: true,
+    success: true as const,
     ...result,
   };
 }
@@ -33,13 +33,13 @@ export async function replyAssistAction(formData: FormData) {
 
   if (!parsed.success) {
     return {
-      success: false,
+      success: false as const,
       error: "Paste a longer chat snippet to generate useful replies.",
     };
   }
 
   return {
-    success: true,
+    success: true as const,
     variants: {
       matureReply:
         "I want to reply with clarity, not emotion. Let’s talk once we’re both calmer so we can understand each other properly.",

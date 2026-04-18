@@ -6,7 +6,7 @@ export const onboardingSchema = z.object({
   stressAreas: z.string().min(4),
   relationshipStatus: z.string().min(2),
   examCareerPressure: z.string().min(2),
-  preferredLanguage: z.enum(["english", "hinglish", "mixed"]),
+  preferredLanguage: z.enum(["english", "hindi", "hinglish", "mixed"]),
   comfortStyle: z.string().min(2),
   supportDepth: z.coerce.number().min(1).max(100),
   communicationPreference: z.string().min(2),
