@@ -29,6 +29,10 @@ Mentor AI is a public-facing, emotion-aware chat companion built with Next.js. I
 - `lib/ai/prompts.ts` - system prompt and message construction
 - `components/home/instant-companion.tsx` - chat UI
 
+
+<img width="1837" height="851" alt="Screenshot 2026-05-09 114056" src="https://github.com/user-attachments/assets/06cfa045-3cd2-4b62-92f6-30c41707c7d4" />
+  
+
 ## Local setup
 
 1. Install dependencies:
